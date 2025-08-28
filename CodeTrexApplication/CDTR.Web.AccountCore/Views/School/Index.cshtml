@@ -1,0 +1,54 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<CDTR.Models.SchoolResponse>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-6 offset-3">
+                <h1 class="text-center text-black">Schools Details</h1>
+            <div class=" pull-right">
+                <a class=" btn btn-sm btn-outline-primary float-right m-3" asp-area="" asp-controller="School" asp-action="Registration"> Rigster School</a>
+            </div>
+                <table class="table table-bordered">
+                    <tr class="text-centert text-black">
+                        <th>SchoolsId</th>
+                        <th>schools Name</th>
+                        <th>schools Email</th>
+                        <th>schools open year </th>
+                        <th>Action</th>
+                        <th>Action</th>
+
+                    </tr>
+                @foreach(var d in Model)
+                {
+                    <tr class="text-center">
+                        <td>@d.SchoolId</td>
+                        <td>@d.Name</td>
+                        <td>@d.Email</td>
+                        <td>@d.Schooldetalis</td>
+                        <td>
+                            <!--edit form-->
+                            @using (Html.BeginForm("HandleSchool", "School", new { Id = d.SchoolId }))
+                            {
+                                @Html.Hidden("actionType","Edit")
+                                <input type="submit" class="btn btn-sm btn-primary"value="Edit"/>
+                            }
+                        </td>
+                        <td>
+                            <!--delete-->
+                            @using (Html.BeginForm("HandleSchool", "School", new { Id = d.SchoolId }))
+                            {
+                                @Html.Hidden("actionType","Delete")
+                                <input type="submit" class=" btn btn-sm btn-warning" value="Delete">
+                            }
+                        </td>
+                    </tr>
+                } 
+            </table>
+            </div>
+        </div>
+    </div>
+
+
+

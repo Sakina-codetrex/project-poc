@@ -1,0 +1,49 @@
+﻿@model IEnumerable<CDTR.Models.StudentResponse>
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="container">
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h1 class="text-center text-primary">Student Recored</h1>
+            <div class=" pull-right">
+                <a class="btn btn-sm btn-outline-primary float-right m-3" asp-area="" asp-controller="Student" asp-action="Registration">Register Student</a>
+            </div>
+            <table class="table table-bordered">
+                <tr class="text-center">
+                    <th>Student Id</th>
+                    <th>Student Name</th>
+                    <th>Student Email</th>
+                    <th>Student Age</th>
+                    <th>Action</th>
+                    <th>Action</th>
+                </tr>
+                @foreach (var d in Model)
+                {
+                    <tr class="text-center">
+                        <td>@d.StudentId</td>
+                        <td>@d.Name</td>
+                        <td>@d.Email</td>
+                        <td>@d.Age</td>
+                        <td>
+                            <!-- Edit Form -->
+                            @using (Html.BeginForm("HandleStudent", "Student", new { id = d.StudentId }))
+                            {
+                                @Html.Hidden("actionType", "Edit")
+                                <input type="submit" class="btn btn-sm btn-warning" value="Edit" />
+                            }
+                        </td>
+                        <td>
+                            <!-- Delete Form -->
+                            @using (Html.BeginForm("HandleStudent", "Student", new { id = d.StudentId }))
+                            {
+                                @Html.Hidden("actionType", "Delete")
+                                <input type="submit" class="btn btn-sm btn-danger" value="Delete" />
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>

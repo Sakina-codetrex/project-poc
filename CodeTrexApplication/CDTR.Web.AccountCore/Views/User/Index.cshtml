@@ -1,0 +1,46 @@
+﻿@model IEnumerable<CDTR.Models.UserResponse>
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="container">
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h1 class="text-center text-primary">User Records</h1>
+            <table class="table table-bordered">
+                <tr class="text-center">
+                    <th>User Id</th>
+                    <th>User Name</th>
+                    <th>User Email</th>
+                    <th>User Age</th>
+                    <th>Action</th>
+                    <th>Action</th>
+                </tr>
+                @foreach (var d in Model)
+                {
+                    <tr class="text-center">
+                        <td>@d.UserId</td>
+                        <td>@d.Name</td>
+                        <td>@d.Email</td>
+                        <td>@d.Age</td>
+                        <td>
+                            <!-- Edit Form -->
+                            @using (Html.BeginForm("HandleUser", "User", new { id = d.UserId }))
+                            {
+                                @Html.Hidden("actionType", "Edit")
+                                <input type="submit" class="btn btn-sm btn-warning" value="Edit" />
+                            }
+                        </td>
+                        <td>
+                            <!-- Delete Form -->
+                            @using (Html.BeginForm("HandleUser", "User", new { id = d.UserId }))
+                            {
+                                @Html.Hidden("actionType", "Delete")
+                                <input type="submit" class="btn btn-sm btn-info" value="Delete" />
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>

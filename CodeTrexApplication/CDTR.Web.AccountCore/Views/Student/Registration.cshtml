@@ -1,0 +1,30 @@
+﻿@model CDTR.Models.StudentRequest;
+
+<div class="container">
+    <div class="row">
+        <div class="col-6 offset-3">
+            <div class="card-header">
+                <h1 class="text-center text-success">Add Student </h1>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-action="Registration" asp-controller="Student">
+                    <div class="form-group">
+                        <label asp-for="Name"></label>
+                        <input type="text" asp-for="Name" class="form-control" placeholder="Enter your Name" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Email"></label>
+                        <input type="text" asp-for="Email" class="form-control" placeholder="Enter your Email " />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Age"></label>
+                        <input type="text" asp-for="Age" class="form-control" placeholder="Enter your Age" />
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Submit" class="btn btn-sm btn-outline-success float-right m-1" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

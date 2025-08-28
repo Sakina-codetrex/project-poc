@@ -1,0 +1,45 @@
+﻿@using CDTR.Models
+@model CDTR.Models.LocationResponse;
+
+<div class=" container">
+    <div class=" row">
+        <div class="col-6 offset-3 ">
+          <div class="card-header">
+            <h1 class="text-center text-primary m-2">Cascading option</h1>
+              <div class="card-body">
+                <form  method="post">
+                   <div class="form-group m-3">
+                       <h5 class="text-center text-info">
+                        <label> Country</label>
+                       <select asp-for="SelectedCountryId" asp-items="@(new SelectList(Model.Countries, "CountryId", "CountryName"))" onchange="this.form.submit()">
+                        <option value="">----Select Country---</option>
+                       </select>
+                     </h5>
+                  </div>
+                  <div class="form-group m-3">
+                      <h5 class="text-center text-info">
+                         <label> State </label>
+                        <select asp-for="SelectedStateId" asp-items="@(new SelectList(Model.States ?? new List<StateResponse>(), "StateId", "StateName"))" onchange="this.form.submit()">
+                           <option value="">-----Select State----</option>
+                        </select>
+                      </h5>
+                  </div>
+                   <div class="form-group m-3">
+                      <h5 class="text-center text-info ">
+                           <label>  City </label>
+                        <select asp-for="SelectedCityId" asp-items="@(new SelectList(Model.Cities ?? new List<CityResponse>(), "CityId", "CityName"))" onchange="this.form.submit()">
+                            <option value="">-----Select City-----</option>
+                         </select>
+                      </h5>
+                   </div>
+                        <div class="form-group">
+                            <input type="submit" value="Submit" class="btn btn-sm btn-outline-success float-right m-5" />
+                        </div>
+                </form>
+             </div>
+         </div>
+      </div>
+   </div>
+</div> 
+
+

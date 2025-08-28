@@ -1,0 +1,57 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model IEnumerable<CDTR.Models.VendorResponse>
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="container">
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h1 class="text-center text-primary ">Vendor Recored</h1> 
+            <div class="pull-right"> 
+                <a class="  btn btn-sm btn-outline-success float-right m-1" asp-area="" asp-controller="Vendor" asp-action="Registration">Register Vendor</a>
+            </div>
+            <table class="table table-bordered">
+                <tr class="text-center">
+                    <th>Vendor Id</th>
+                    <th>Vendor Name</th>
+                    <th>Vendor Email</th>
+                    <th>Vendor Age</th>
+                    <th>Action</th>
+                    <th>Action</th>
+                </tr>
+                @foreach (var d in Model)
+                {
+                    <tr class="text-center">
+                        <td>@d.VendorId</td>
+                        <td>@d.Name</td>
+                        <td>@d.Email</td>
+                        <td>@d.Age</td>
+                        <td>
+                            <!-- Edit Form -->
+                            @using (Html.BeginForm("HandleVendor", "Vendor", new { id = d.VendorId }))
+                            {
+                                @Html.Hidden("actionType", "Edit")
+                                <input type="submit" class="btn btn-sm btn-warning" value="Edit" />
+                            }
+                        </td>
+                        <td>
+                            <!-- Delete Form -->
+                            @using (Html.BeginForm("HandleVendor", "Vendor", new { id = d.VendorId }))
+                            {
+                                @Html.Hidden("actionType", "Delete")
+                                <input type="submit" class="btn btn-sm btn-danger" value="Delete" />
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+

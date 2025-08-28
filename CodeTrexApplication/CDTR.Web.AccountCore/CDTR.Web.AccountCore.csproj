@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CDTR.Interface.Repository\CDTR.Interface.Repository.csproj" />
+    <ProjectReference Include="..\CDTR.Interface.Service\CDTR.Interface.Service.csproj" />
+    <ProjectReference Include="..\CDTR.Repository\CDTR.Repository.csproj" />
+    <ProjectReference Include="..\CDTR.Service\CDTR.Service.csproj" />
+  </ItemGroup>
+
+</Project>

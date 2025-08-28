@@ -1,0 +1,128 @@
+﻿@using CDTR.Models
+@model CDTR.Models.LocationResponse;
+
+<div class=" container">
+    <div class=" row">
+        <div class="col-6 offset-3 ">
+            <div class="card-header">
+                <h1 class="text-center text-primary m-2">Ajax Cascading option</h1>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="form-group m-3">
+                            <h5 class="text-center text-info">
+                                <label> Country</label>
+                                <select asp-for="SelectedCountryId" asp-items="@(new SelectList(Model.Countries, "CountryId", "CountryName"))">
+                                    <option value="">----Select Country---</option>
+                                </select>
+                            </h5>
+                        </div>
+                        <div class="form-group m-3">
+                            <h5 class="text-center text-info">
+                                <label> State </label>
+                                <select asp-for="SelectedStateId">
+                                    <option value="">-----Select State----</option>
+                                </select>
+                            </h5>
+                        </div>
+                        <div class="form-group m-3">
+                            <h5 class="text-center text-info ">
+                                <label>  City </label>
+                                <select asp-for="SelectedCityId" >
+                                    <option value="">-----Select City-----</option>
+                                </select>
+                            </h5>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Submit" class="btn btn-sm btn-outline-success float-right m-5" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts
+{
+
+    <script type="text/javascript" charset="utf-8">
+          $(document).ready(function () {
+
+            $('#SelectedCountryId').change(function () {
+                
+                var CountryId = $(this).val();
+                if (CountryId) {
+                    loadState(CountryId);
+                } else {
+                    $('#SelectedStateId').prop('disabled', true).empty().append('<option value="">Select State</option>');
+                }
+            });
+
+             $('#SelectedStateId').change(function () {
+
+                var StateId = $(this).val();
+                if (StateId) {
+                    loadCity(StateId);
+                } else {
+                    $('#SelectedCityId').prop('disabled', true).empty().append('<option value="">Select City</option>');
+                }
+            });
+
+
+        });
+
+        function loadState(CountryId) {
+            $.ajax({
+                url: '/Location/GetStateByCountry',
+                type: 'GET',
+                data: { countryId: CountryId },
+                beforeSend: function () {
+                    $("#global-loader").fadeIn();
+                },
+                success: function (data) {
+                    var stateDropdown = $('#SelectedStateId');
+                    stateDropdown.empty().prop('disabled', false);
+                    stateDropdown.append('<option value="">Select State</option>');
+                    if (data.errorCode == 200) {
+                        $.each(data.states, function (i, state) {
+                            stateDropdown.append('<option value="' + state.value + '">' + state.text + '</option>');
+                        });
+                    }
+                },
+                error: function () {
+                    $("#global-loader").fadeOut();
+                },
+                complete: function () {
+                    $("#global-loader").fadeOut();
+                }
+            });
+            }
+        function loadCity(StateId) {
+                $.ajax({
+                    url: '/Location/GetCityByState',
+                    type: 'GET',
+                    data: { stateId: StateId },
+                    beforeSend: function () {
+                        $("#global-loader").fadeIn();
+                    },
+                    success: function (data) {
+                        var cityDropdown = $('#SelectedCityId');
+                        cityDropdown.empty().prop('disabled', false);
+                        cityDropdown.append('<option value="">Select StCityate</option>');
+                        if (data.errorCode == 200) {
+                            $.each(data.cities, function (i, city) {
+                                cityDropdown.append('<option value="' + city.value + '">' + city.text + '</option>');
+                            });
+                        }
+                    },
+                    error: function () {
+                        $("#global-loader").fadeOut();
+                    },
+                    complete: function () {
+                        $("#global-loader").fadeOut();
+                    }
+                });
+                }
+                        </script>
+}

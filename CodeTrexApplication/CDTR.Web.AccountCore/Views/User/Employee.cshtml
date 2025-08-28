@@ -1,0 +1,49 @@
+﻿@using CDTR.Common
+
+@model IEnumerable<CDTR.Models.UserResponse>
+{
+}
+
+<div class=" container">
+        <div class="row">
+            <div class="col-8 offset-2">
+                <h1 class="text-center text-primary">employee Add</h1>
+                <table class="table table-bordered">
+                    <tr>
+                        <td>Name</td>
+                        <td>Age</td>
+                        <td>Email</td>
+                   </tr>
+                        @foreach (var d in Model)
+                   {
+                        <tr class="text-center">
+                            <td>@d.UserId</td>
+                            <td>@d.Name</td>
+                            <td>@d.Email</td>
+                            <td>@d.Age</td>
+                        </tr>
+               <td>
+                    @using (Html.BeginForm("HandleUser", "User", new { id = d.UserId }))
+                    {
+                        @Html.Hidden("actionType", "Edit")
+
+                        <input type="submit" class="btn btn-sm btn-warning" value="Edit" />
+                    }
+               </td>
+                    @using (Html.BeginForm("handleUser", "User", new { id = d.UserId }))
+                    {
+                       @Html.Hidden("actionType","Delete")  
+
+                       <input type="remove" />
+                    
+                    }
+                    <td>
+
+
+               </td>
+
+                }
+            </table>
+            </div>
+        </div>
+</div>
